@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adel &amp; Rahma — Wedding Invitation</title>
+<style>
+:root{
+  --bg-1:#faf3e8;
+  --bg-2:#f2e2cd;
+  --bg-3:#e6ccb0;
+  --paper:#fffcf7;
+  --paper-warm:#fbf2e4;
+  --ink:#462b20;
+  --muted:#87664e;
+  --accent:#6a3c2d;
+  --accent-dark:#522c20;
+  --gold:#b8894a;
+  --gold-light:#ebd4ad;
+  --border:#dec39d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(circle at 50% 0%,var(--bg-1) 0%,var(--bg-2) 55%,var(--bg-3) 100%);
+  min-height:100vh;
+}
+.page{
+  min-height:100vh;
+  padding:22px 14px 48px;
+}
+
+/* ===== شاشة الظرف المميزة (الأسماء إنجليزي من بره) ===== */
+.envelope-screen{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.envelope-screen.hide{display:none}
+
+.env-scene{
+  width:min(100%,410px);
+  perspective:1200px;
+}
+.env-outer{
+  position:relative;
+  background:linear-gradient(155deg,#f4e6d2 0%,#e5cfb2 55%,#d7bc98 100%);
+  border:1.5px solid #cfa976;
+  border-radius:26px;
+  padding:34px 22px 30px;
+  text-align:center;
+  box-shadow:
+    0 24px 60px rgba(70,43,32,.18),
+    0 4px 14px rgba(184,137,74,.14),
+    inset 0 1px 0 rgba(255,255,255,.75);
+  overflow:hidden;
+}
+.env-outer::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid rgba(184,137,74,.55);
+  border-radius:20px;
+  pointer-events:none;
+}
+.env-outer::after{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px dashed rgba(106,60,45,.22);
+  border-radius:16px;
+  pointer-events:none;
+}
+
+.env-flap-line{
+  position:relative;
+  z-index:1;
+  width:72px;
+  height:2px;
+  margin:0 auto 14px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.wax-seal{
+  position:relative;
+  z-index:2;
+  width:92px;
+  height:92px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#8b4735 0%,#6a3c2d 62%,#4b261b 100%);
+  border:2.5px solid #e3c28d;
+  box-shadow:
+    0 10px 24px rgba(70,43,32,.32),
+    0 0 0 5px rgba(235,212,173,.42),
+    inset 0 2px 6px rgba(255,244,224,.35);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff6e8;
+  cursor:pointer;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;
+}
+.wax-seal:hover{
+  transform:scale(1.06) rotate(-2deg);
+  box-shadow:
+    0 14px 28px rgba(70,43,32,.38),
+    0 0 0 7px rgba(235,212,173,.55),
+    inset 0 2px 7px rgba(255,244,224,.45);
+}
+.wax-monogram{
+  font-family:Georgia,serif;
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:1px;
+  line-height:1.1;
+}
+.wax-tag{
+  font-size:10px;
+  color:#f2d7a7;
+  margin-top:2px;
+  letter-spacing:.5px;
+}
+
+.env-kicker{
+  position:relative;
+  z-index:1;
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.env-names{
+  position:relative;
+  z-index:1;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:28px;
+  font-weight:bold;
+  color:var(--accent);
+  margin:4px 0 8px;
+  direction:ltr;
+}
+.env-sub{
+  position:relative;
+  z-index:1;
+  font-size:13.5px;
+  color:var(--ink);
+  opacity:.88;
+  margin-bottom:24px;
+  line-height:1.7;
+}
+.open-btn{
+  position:relative;
+  z-index:2;
+  border:1px solid #e4c592;
+  border-radius:999px;
+  padding:13px 34px;
+  background:linear-gradient(135deg,#784534,#5c3123);
+  color:#fffaf2;
+  font-size:15.5px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(106,60,45,.28);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.open-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(106,60,45,.34);
+}
+.open-btn:active{transform:translateY(0)}
+
+/* ===== بطاقة الدعوة الرئيسية ===== */
+.invite{
+  max-width:460px;
+  margin:auto;
+  background:var(--paper);
+  border:1.5px solid var(--border);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 22px 60px rgba(70,43,32,.14);
+  display:none;
+}
+.invite.show{
+  display:block;
+  animation:revealCard .75s cubic-bezier(.22,1,.36,1);
+}
+@keyframes revealCard{
+  from{opacity:0;transform:translateY(18px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* قسم الهيرو + الأسماء عربي جوه صورة الورد */
+.hero{
+  position:relative;
+  padding:24px 20px;
+  text-align:center;
+  background:linear-gradient(180deg,var(--paper-warm) 0%,var(--paper) 100%);
+  border-bottom:1px solid #ead8be;
+}
+.floral-names-stage{
+  position:relative;
+  min-height:220px;
+  border-radius:22px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 18px;
+  box-shadow:0 10px 26px rgba(70,43,32,.1);
+}
+.floral-names-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+}
+.floral-names-overlay{
+  position:relative;
+  z-index:2;
+  padding:14px 24px;
+  border-radius:18px;
+  background:rgba(255,252,247,.78);
+  backdrop-filter:blur(2px);
+}
+.couple-name-ar{
+  font-family:Tahoma,Arial,sans-serif;
+  font-size:32px;
+  font-weight:bold;
+  color:var(--accent);
+  margin:0;
+  line-height:1.3;
+}
+
+.section{
+  padding:24px 20px;
+  border-bottom:1px solid #ead8be;
+  text-align:center;
+}
+.sec-title{
+  font-size:21px;
+  font-weight:bold;
+  color:var(--accent);
+  margin:0 0 6px;
+}
+.sec-hint{
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 18px;
+  line-height:1.6;
+}
+
+/* كشف التاريخ */
+.date-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reveal-card{
+  background:linear-gradient(145deg,#ead3ae,#cfa872);
+  border:1px solid #bd9258;
+  border-radius:16px;
+  padding:15px 6px;
+  cursor:pointer;
+  box-shadow:0 6px 14px rgba(106,60,45,.12);
+  transition:transform .2s ease,background .25s ease;
+  min-height:92px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.reveal-card:hover{transform:translateY(-2px)}
+.reveal-card.revealed{
+  background:#fffdf9;
+  border-color:#d8bd95;
+}
+.reveal-label{font-size:12px;color:#5d3b27;font-weight:bold}
+.reveal-val{font-size:19px;font-weight:bold;color:var(--accent);margin-top:6px;display:none}
+.reveal-card.revealed .reveal-val{display:block}
+.reveal-card.revealed .reveal-tap{display:none}
+.reveal-tap{font-size:11px;color:#6c4830;margin-top:6px;opacity:.88}
+
+/* ميعاد الفرح */
+.time-range-card{
+  background:#fffdf9;
+  border:1.5px solid #dec39d;
+  border-radius:20px;
+  padding:18px 16px;
+  box-shadow:0 8px 20px rgba(70,43,32,.07);
+}
+.time-range-badge{
+  display:inline-block;
+  padding:5px 14px;
+  border-radius:999px;
+  background:#f5e7d2;
+  color:var(--accent);
+  font-size:12.5px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.time-range-main{
+  font-size:21px;
+  font-weight:bold;
+  color:var(--accent);
+  line-height:1.5;
+}
+
+/* العد التنازلي */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cd-box{
+  background:#fffdf9;
+  border:1px solid #dfc59e;
+  border-radius:14px;
+  padding:12px 4px;
+}
+.cd-num{font-size:24px;font-weight:bold;color:var(--accent);display:block;direction:ltr}
+.cd-lbl{font-size:12px;color:var(--muted)}
+
+/* الصورة الفردية المميزة */
+.single-photo-card{
+  max-width:340px;
+  margin:10px auto 0;
+  background:#fffdf9;
+  border:1.5px solid #dec39d;
+  border-radius:20px;
+  padding:10px;
+  box-shadow:0 10px 24px rgba(70,43,32,.09);
+}
+.single-photo-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  object-position:top center;
+  border-radius:14px;
+  display:block;
+  background:#efe2cf;
+}
+.img-fallback{
+  display:none;
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.single-photo-card.img-error .img-fallback{
+  display:block;
+}
+
+/* فيديو صغير يظهر ويتشغل تلقائياً بصمت أول ما الشاشة تنزل عليه ويشتغل 5 ثواني ثم يتعاد */
+.mini-video-card{
+  max-width:340px;
+  margin:0 auto;
+  background:#fffdf9;
+  border:1.5px solid #dec39d;
+  border-radius:20px;
+  padding:10px;
+  box-shadow:0 10px 24px rgba(70,43,32,.09);
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1);
+}
+.mini-video-card.in-view{
+  opacity:1;
+  transform:translateY(0);
+}
+.mini-video-card video{
+  width:100%;
+  max-height:240px;
+  border-radius:14px;
+  display:block;
+  background:#1c1411;
+}
+
+/* المكان */
+.venue-name{font-size:17.5px;font-weight:bold;color:var(--accent);margin-bottom:12px}
+.btn{
+  display:inline-block;border:0;border-radius:999px;
+  padding:12px 26px;
+  background:linear-gradient(135deg,#784534,#5c3123);
+  color:#fffaf2;text-decoration:none;font-size:15px;font-weight:bold;
+  cursor:pointer;box-shadow:0 6px 16px rgba(106,60,45,.22);
+  transition:transform .2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+
+/* تأكيد الحضور */
+.form-group{text-align:right;margin-bottom:14px}
+.form-group label{display:block;font-size:14px;font-weight:bold;color:var(--ink);margin-bottom:6px}
+.field-sub{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.text-input,.textarea-input{
+  width:100%;padding:12px 14px;border-radius:12px;
+  border:1px solid #d5b992;background:#fffdf9;
+  font-family:inherit;font-size:15px;color:var(--ink);outline:none;
+}
+.text-input:focus,.textarea-input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(184,137,74,.18);
+}
+.radio-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radio-opt{
+  display:flex;align-items:center;gap:8px;
+  background:#fffdf9;border:1px solid #d5b992;border-radius:12px;
+  padding:10px 12px;font-size:13.5px;cursor:pointer;
+}
+#feedback{margin-top:12px;min-height:22px;font-size:14px;font-weight:bold;color:#4f6d46}
+
+/* الختام */
+.closing{
+  padding:26px 22px;text-align:center;line-height:1.9;
+  background:linear-gradient(180deg,var(--paper) 0%,#f5e7d3 100%);
+}
+.closing h3{margin:0 0 8px;color:var(--accent);font-size:21px}
+.sign{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--accent);
+  margin-top:10px;
+}
+
+/* زر الصوت */
+.audio-btn{
+  position:fixed;bottom:16px;left:16px;z-index:90;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid #d5b992;background:var(--accent);color:#fff;
+  font-size:19px;cursor:pointer;display:none;
+  align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(70,43,32,.28);
+}
+.audio-btn.show{display:flex}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- شاشة الظرف المميزة (الأسماء إنجليزي من بره) -->
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="env-scene">
+    <div class="env-outer">
+      <div class="env-flap-line"></div>
+      <div class="wax-seal" id="waxSeal" title="اضغط لفتح الظرف">
+        <span class="wax-monogram">A &amp; R</span>
+        <span class="wax-tag">4 · 2 · 2027</span>
+      </div>
+      <div class="env-kicker">دعوة زفاف خاصة</div>
+      <div class="env-names">Adel &amp; Rahma</div>
+      <div class="env-sub">بكل الحب والفرح ندعوكم لمشاركتنا أجمل ليلة في العمر</div>
+      <button class="open-btn" id="openBtn" type="button">افتح الظرف ✉</button>
+    </div>
+  </div>
+</div>
+
+<!-- بطاقة الدعوة -->
+<main class="invite" id="inviteCard">
+  <section class="hero">
+    <div class="floral-names-stage">
+      <img class="floral-names-photo" src="roses.jpg" alt="ورد طبيعي">
+      <div class="floral-names-overlay">
+        <div class="couple-name-ar">عادل ورحمة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- كشف التاريخ -->
+  <section class="section">
+    <h2 class="sec-title">التاريخ</h2>
+    <p class="sec-hint">✦ اضغط على كل بطاقة لإظهار التاريخ ✦</p>
+    <div class="date-cards">
+      <div class="reveal-card" onclick="this.classList.toggle('revealed')">
+        <div class="reveal-label">اليوم</div>
+        <div class="reveal-tap">اضغط للكشف</div>
+        <div class="reveal-val">٤</div>
+      </div>
+      <div class="reveal-card" onclick="this.classList.toggle('revealed')">
+        <div class="reveal-label">الشهر</div>
+        <div class="reveal-tap">اضغط للكشف</div>
+        <div class="reveal-val">فبراير</div>
+      </div>
+      <div class="reveal-card" onclick="this.classList.toggle('revealed')">
+        <div class="reveal-label">السنة</div>
+        <div class="reveal-tap">اضغط للكشف</div>
+        <div class="reveal-val">٢٠٢٧</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ميعاد الفرح -->
+  <section class="section">
+    <h2 class="sec-title">ميعاد الفرح</h2>
+    <div class="time-range-card">
+      <div class="time-range-badge">الخميس 4 فبراير 2027 · من 7:00 مساءً إلى 11:00 مساءً</div>
+      <div class="time-range-main">7:00 مساءً – 11:00 مساءً</div>
+    </div>
+  </section>
+
+  <!-- العد التنازلي -->
+  <section class="section">
+    <h2 class="sec-title">العد التنازلي</h2>
+    <p class="sec-hint">حتى نلتقي في يومنا المميز</p>
+    <div class="countdown">
+      <div class="cd-box"><span class="cd-num" id="days">--</span><span class="cd-lbl">يوم</span></div>
+      <div class="cd-box"><span class="cd-num" id="hours">--</span><span class="cd-lbl">ساعة</span></div>
+      <div class="cd-box"><span class="cd-num" id="minutes">--</span><span class="cd-lbl">دقيقة</span></div>
+      <div class="cd-box"><span class="cd-num" id="seconds">--</span><span class="cd-lbl">ثانية</span></div>
+    </div>
+  </section>
+
+  <!-- صورة واحدة -->
+  <section class="section">
+    <div class="single-photo-card" id="photoCard">
+      <img id="weddingPhoto" src="1000593884.jpg" alt="عادل ورحمة" loading="eager" decoding="async">
+      <div class="img-fallback">تأكد من وجود الصورة بنفس الاسم في نفس الفولدر أو جرّب تحديث الصفحة.</div>
+    </div>
+  </section>
+
+  <!-- فيديو صغير يظهر ويتشغل تلقائياً بصمت أول ما الشاشة تنزل عليه ويشتغل 5 ثواني ثم يتعاد -->
+  <section class="section" id="videoSection">
+    <div class="mini-video-card" id="miniVideoCard">
+      <video id="weddingVideo" src="intro.mp4" muted playsinline controls preload="auto"></video>
+    </div>
+  </section>
+
+  <!-- مكان الاحتفال -->
+  <section class="section">
+    <h2 class="sec-title">مكان الاحتفال</h2>
+    <div class="venue-name">Dar El Markabat – Salah Salem</div>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=دار+المركبات+صلاح+سالم+القاهرة">الوصول للقاعة على الخريطة</a>
+  </section>
+
+  <!-- تأكيد الحضور -->
+  <section class="section" id="rsvp">
+    <h2 class="sec-title">هل ستشرفونا؟</h2>
+    <p class="sec-hint">نرجو تأكيد الحضور لنسعد بوجودكم معنا</p>
+    <form id="rsvpForm">
+      <div class="form-group">
+        <label for="guestName">الاسم</label>
+        <input class="text-input" id="guestName" type="text" maxlength="70" placeholder="اكتب اسمك هنا" required>
+      </div>
+      <div class="form-group">
+        <label>هل ستشرفنا بحضورك؟</label>
+        <div class="radio-group">
+          <label class="radio-opt">
+            <input type="radio" name="attendance" value="سأحضر بكل سرور" checked>
+            <span>سأحضر بكل سرور</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="attendance" value="أعتذر عن الحضور">
+            <span>أعتذر عن الحضور</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="guestNote">رسالة تهنئة أو سبب عدم الحضور</label>
+        <span class="field-sub">اكتب تهنئة للعروسين أو سبب اعتذارك بكل حرية (اختياري)</span>
+        <textarea class="textarea-input" id="guestNote" rows="4" maxlength="350" placeholder="اكتب رسالتك هنا... (مثال: ألف مبروك وربنا يتمم بخير 🎉 أو أعتذر لظروف سفر)"></textarea>
+      </div>
+      <button class="btn" id="submitBtn" type="submit">إرسال التأكيد</button>
+    </form>
+    <div id="feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- كلمة الختام -->
+  <section class="closing">
+    <h3>شكرًا لمشاركتكم فرحتنا</h3>
+    <p>وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا، ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل. نسعد بأن تجمعنا بكم هذه اللحظة الجميلة.</p>
+    <div class="sign">عادل ورحمة</div>
+  </section>
+</main>
+</div>
+
+<button class="audio-btn" id="audioBtn" type="button" title="تشغيل/إيقاف الموسيقى">🔊</button>
+<audio id="bgAudio" src="song.mp3" loop preload="metadata"></audio>
+
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfWsIyIl38cv6EzF9Za_ePuKiQQslEcg9Tv6pmskkf5sn03ABAerE3tUxXlgolroG0/exec";
+
+const bgAudio = document.getElementById('bgAudio');
+const openBtn = document.getElementById('openBtn');
+const waxSeal = document.getElementById('waxSeal');
+const envelopeScreen = document.getElementById('envelopeScreen');
+const inviteCard = document.getElementById('inviteCard');
+const audioBtn = document.getElementById('audioBtn');
+const weddingPhoto = document.getElementById('weddingPhoto');
+const photoCard = document.getElementById('photoCard');
+const weddingVideo = document.getElementById('weddingVideo');
+const videoSection = document.getElementById('videoSection');
+const miniVideoCard = document.getElementById('miniVideoCard');
+
+let resumeMusicAfterVideo = false;
+let isVideoInView = false;
+
+weddingPhoto.addEventListener('error', function(){
+  photoCard.classList.add('img-error');
+});
+
+if (weddingVideo && videoSection && miniVideoCard) {
+  weddingVideo.muted = true;
+  weddingVideo.volume = 0;
+
+  weddingVideo.addEventListener('error', function(){
+    videoSection.style.display = 'none';
+  });
+
+  // يشتغل 5 ثواني بس وبعد كدا يتعاد من الأول (طالما هو ظاهر)
+  weddingVideo.addEventListener('timeupdate', function(){
+    if (weddingVideo.currentTime >= 5) {
+      weddingVideo.currentTime = 0;
+      if (isVideoInView && !weddingVideo.paused) {
+        weddingVideo.play().catch(function(){});
+      }
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        isVideoInView = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          miniVideoCard.classList.add('in-view');
+          weddingVideo.muted = true;
+          if (weddingVideo.currentTime >= 5) {
+            weddingVideo.currentTime = 0;
+          }
+          weddingVideo.play().catch(function(){});
+        } else {
+          weddingVideo.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    videoObserver.observe(miniVideoCard);
+  } else {
+    isVideoInView = true;
+    miniVideoCard.classList.add('in-view');
+  }
+
+  weddingVideo.addEventListener('volumechange', function(){
+    if (!weddingVideo.muted && weddingVideo.volume > 0) {
+      if (!bgAudio.paused) {
+        bgAudio.pause();
+        audioBtn.textContent = '🔇';
+        resumeMusicAfterVideo = true;
+      }
+    } else if (resumeMusicAfterVideo) {
+      resumeMusicAfterVideo = false;
+      bgAudio.play().then(function(){
+        audioBtn.textContent = '🔊';
+      }).catch(function(){});
+    }
+  });
+}
+
+function openInvitation(){
+  envelopeScreen.classList.add('hide');
+  inviteCard.classList.add('show');
+  audioBtn.classList.add('show');
+  bgAudio.play().catch(function(){
+    audioBtn.textContent = '🔇';
+  });
+}
+
+openBtn.addEventListener('click', openInvitation);
+waxSeal.addEventListener('click', openInvitation);
+
+audioBtn.addEventListener('click', function(){
+  if(bgAudio.paused){
+    if (weddingVideo && !weddingVideo.muted) {
+      weddingVideo.muted = true;
+    }
+    bgAudio.play();
+    audioBtn.textContent = '🔊';
+  } else {
+    bgAudio.pause();
+    audioBtn.textContent = '🔇';
+  }
+});
+
+const wedding = new Date(2027, 1, 4, 19, 0, 0);
+function updateCountdown(){
+  let diff = wedding.getTime() - Date.now();
+  if(diff <= 0){
+    ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '0');
+    return;
+  }
+  const d = Math.floor(diff / 86400000); diff %= 86400000;
+  const h = Math.floor(diff / 3600000); diff %= 3600000;
+  const m = Math.floor(diff / 60000); diff %= 60000;
+  const s = Math.floor(diff / 1000);
+  document.getElementById('days').textContent = d;
+  document.getElementById('hours').textContent = h;
+  document.getElementById('minutes').textContent = m;
+  document.getElementById('seconds').textContent = s;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+document.getElementById('rsvpForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const nameInput = document.getElementById('guestName');
+  const noteInput = document.getElementById('guestNote');
+  const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'سأحضر بكل سرور';
+  const btn = document.getElementById('submitBtn');
+  const feedback = document.getElementById('feedback');
+  const name = nameInput.value.trim();
+  const note = noteInput.value.trim();
+  if(!name) return;
+
+  btn.disabled = true;
+  feedback.textContent = 'جاري إرسال التأكيد...';
+
+  try{
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name, attendance: attendance, note: note })
+    });
+    feedback.textContent = `شكرًا يا ${name} ❤️ تم تسجيل تأكيدك بنجاح.`;
+    this.reset();
+  } catch(err){
+    feedback.textContent = 'حدث خطأ أثناء الإرسال، حاول مرة أخرى.';
+  } finally{
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
